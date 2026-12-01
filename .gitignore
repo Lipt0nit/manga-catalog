@@ -1,0 +1,8 @@
+# Real database credentials (copy db.example.php to db.php)
+db.php
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
