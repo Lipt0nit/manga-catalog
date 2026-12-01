@@ -52,6 +52,7 @@ PHP needs internet access (`allow_url_fopen` is on by default in XAMPP) to talk 
 | `login.php`, `logout.php` | sign in, sign up, sign out |
 | `index.php` | catalog |
 | `manga.php` | one title and its chapters |
+| `cover.php` | serves MangaDex cover images through a local proxy |
 | `reader.php` | chapter reader |
 | `bookmarks.php` | reading list |
 | `admin.php`, `parser.php` | admin panel and MangaDex import |
