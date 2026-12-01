@@ -203,7 +203,8 @@ if ($action === 'search') {
                         <div class="card candidate-card h-100 shadow">
                             <div class="candidate-cover-wrap">
                                 <?php if ($cover): ?>
-                                    <img src="<?= htmlspecialchars($cover) ?>" class="candidate-cover" alt="<?= htmlspecialchars($title) ?>" onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'candidate-cover placeholder d-flex align-items-center justify-content-center w-100 h-100', textContent: 'No image' }));">
+                                    <!-- Proxy import-preview covers through the local server. -->
+                                    <img src="<?= htmlspecialchars('cover.php?url=' . rawurlencode($cover), ENT_QUOTES, 'UTF-8') ?>" class="candidate-cover" alt="<?= htmlspecialchars($title) ?>" onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'candidate-cover placeholder d-flex align-items-center justify-content-center w-100 h-100', textContent: 'No image' }));">
                                 <?php else: ?>
                                     <div class="candidate-cover placeholder d-flex align-items-center justify-content-center w-100 h-100">No image</div>
                                 <?php endif; ?>

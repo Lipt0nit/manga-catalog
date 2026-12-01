@@ -137,7 +137,20 @@ require_once 'includes/header.php';
 
     <div class="row mb-5">
         <div class="col-md-3 text-center mb-3 mb-md-0">
-            <img src="<?= htmlspecialchars($manga['image_url']) ?>" class="img-fluid rounded shadow" style="max-height: 350px;" alt="Cover">
+            <?php if (!empty($manga['image_url'])): ?>
+                <!-- Load the cover through the local proxy to avoid direct MangaDex image blocks. -->
+                <img src="cover.php?id=<?= $manga_id ?>"
+                     class="img-fluid rounded shadow"
+                     style="max-height: 350px;"
+                     alt="Cover"
+                     onerror="this.hidden = true; document.getElementById('cover-load-error').hidden = false;">
+                <div id="cover-load-error" class="alert alert-secondary mt-2" hidden>
+                    Cover could not be loaded through the local proxy.
+                    <a href="<?= htmlspecialchars($manga['image_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">Open original on MangaDex.</a>
+                </div>
+            <?php else: ?>
+                <div class="alert alert-secondary">No cover image is available.</div>
+            <?php endif; ?>
         </div>
         <div class="col-md-9 text-light">
             <h2><?= htmlspecialchars($manga['title']) ?></h2>

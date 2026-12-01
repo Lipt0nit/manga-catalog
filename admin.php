@@ -124,7 +124,8 @@ $msg = isset($_GET['msg']) ? $_GET['msg'] : '';
                                     <td><?= (int)$manga['id'] ?></td>
                                     <td>
                                         <?php if (!empty($manga['image_url'])): ?>
-                                            <img src="<?= htmlspecialchars($manga['image_url']) ?>"
+                                            <!-- Use the local cover proxy instead of loading directly from MangaDex. -->
+                                            <img src="cover.php?id=<?= (int)$manga['id'] ?>"
                                                  class="thumb"
                                                  alt="cover"
                                                  onerror="this.src='https://via.placeholder.com/60x80?text=N/A'">

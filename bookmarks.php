@@ -48,7 +48,8 @@ require_once 'includes/header.php';
             <div class="col">
                 <div class="manga-card shadow">
                     <a href="manga.php?id=<?= (int)$item['id'] ?>" class="text-decoration-none text-reset">
-                        <img src="<?= htmlspecialchars($item['image_url']) ?>" alt="cover" onerror="this.src='https://via.placeholder.com/200x300?text=No+Image'">
+                        <!-- Use the local cover proxy instead of loading directly from MangaDex. -->
+                        <img src="cover.php?id=<?= (int)$item['id'] ?>" alt="cover" onerror="this.src='https://via.placeholder.com/200x300?text=No+Image'">
                         <div class="p-2">
                             <div class="card-title"><?= htmlspecialchars($item['title']) ?></div>
                         </div>
